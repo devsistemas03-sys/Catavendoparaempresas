@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Catavento para Empresas</title>
+<meta name="claude:search" content="Loja de presentes corporativos. Vitrine em cinco categorias (kits, bolsas e mochilas, canecas, copos e garrafas térmicas, pasta para notebook, cadernos e acessórios), com fotos, cores e preço no Pix e no cartão. Montador de kit em quatro passos: caixa ou sacola, produtos, logo e resumo, com prévia ao vivo. O pedido ganha um código e uma fatura em PDF e segue pelo WhatsApp. Inclui área da equipe com lista de compra, respostas prontas e Pix copia e cola.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Presentes corporativos em kits prontos ou montados por você: mochilas, garrafas térmicas, pastas e caixas com carta. Escolha no site e feche pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cv" viewBox="1558.5 856.5 250 250" overflow="visible">{{WHEEL}}</symbol>
+<symbol id="pa" viewBox="1672 860 135 135">{{BLADE}}</symbol>
+<symbol id="nome" viewBox="205 812 1600 395" overflow="visible"><path d="{{NAME}}"/><path d="{{TAG}}"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.300-.5.700-1.400.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.8.900-1.100 1.900-.8 3.100.4 1.600 1.800 3.400 3.900 4.700 2.300 1.400 3.500 1.500 4.700 1.100.7-.2 1.500-.9 1.700-1.500.2-.6.2-1 .1-1.100l-.6-.4Z"/></symbol>
+<symbol id="cx" viewBox="0 0 24 24"><path d="M3 4h18v5H3zM4.500 10.500h15V20h-15zM10 13h4v1.500h-4z" fill-rule="evenodd"/></symbol>
+</defs></svg>
+
+<div id="loja">
+<p class="faixa" id="faixa">Protótipo: preços, pedido mínimo e tamanhos são de exemplo. As montagens são ilustrativas.</p>
+<header class="topo">
+  <a class="logo" href="#inicio" aria-label="Catavento para Empresas, início"><svg viewBox="205 812 1600 395" aria-hidden="true"><use href="#nome" x="205" y="812" width="1600" height="395"/><g class="giro-logo"><use href="#cv" x="1558.5" y="856.5" width="250" height="250"/></g></svg></a>
+  <nav aria-label="Principal"><a href="#presentes">Presentes</a><a href="#monte">Monte o seu kit</a><a href="#carta">A carta</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+  <div class="acoes">
+    <a class="bt claro" data-zap="Oi! Vim pelo site e queria falar sobre presentes para a minha empresa." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg><span>WhatsApp</span></a>
+    <button class="bt" id="abre-pedido" type="button"><svg aria-hidden="true"><use href="#cx"/></svg><span>Carrinho</span><b id="conta" aria-live="polite">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="palco" id="inicio" aria-label="Presentes em destaque">
+  <div class="fala">
+    <h1>Presente de empresa que não vai parar na gaveta</h1>
+    <p class="sub">Escolha um kit pronto ou monte o seu, com o logo da empresa e uma carta para quem recebe. O pedido fecha pelo WhatsApp.</p>
+  </div>
+  <div class="cena" id="cena">
+    <svg class="roda" id="roda" aria-hidden="true"><use href="#cv"/></svg>
+    <div id="caixa" role="img"></div>
+    <div id="tampa" aria-hidden="true"></div>
+    <button class="seta ant" type="button" id="ant" aria-label="Presente anterior">‹</button>
+    <button class="seta prox" type="button" id="prox" aria-label="Próximo presente">›</button>
+  </div>
+  <div class="ficha" id="ficha" aria-live="polite"></div>
+  <div class="abas" id="abas" role="group" aria-label="Escolher presente"></div>
+</section>
+
+<section class="faixao" id="presentes">
+  <div class="cab">
+    <h2>Escolha o presente</h2>
+    <div class="pessoas"><label for="pessoas">Quantas pessoas vão receber?</label>
+      <span class="qtd"><button type="button" data-p="-5" aria-label="Menos 5 pessoas">−</button><input id="pessoas" type="number" inputmode="numeric" min="10" max="9999" value="30"><button type="button" data-p="5" aria-label="Mais 5 pessoas">+</button></span></div>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+  <div id="grade"></div>
+</section>
+
+<section class="monte" id="monte">
+  <div class="cab"><h2>Monte o seu kit</h2><p>Escolha caixa ou sacola e toque nos produtos. Na caixa, cada um encaixa no recorte do berço de papel. Na sacola, ele cai lá dentro.</p></div>
+  <div class="oficina">
+    <div class="vista" id="vista"><svg class="roda5" aria-hidden="true"><use href="#cv"/></svg><div id="v-cena" role="img" aria-label="Prévia do kit"></div><div class="v-pe"><div id="v-bar" class="v-bar" role="meter" aria-label="Espaço ocupado na embalagem" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><div class="v-l"><span id="v-info" aria-live="polite"></span><button class="link" type="button" id="v-abre"></button></div>
+      <label class="busca" for="v-busca"><span class="so-leitor">Buscar produto para o kit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.300 12.500l5 5 1.700-1.700-5-5A7 7 0 0 0 10 3Zm0 2.400a4.600 4.600 0 1 1 0 9.200 4.600 4.600 0 0 1 0-9.200Z"/></svg><input id="v-busca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busque: garrafa azul, vinho, café"></label></div></div>
+    <div class="painel"><div class="etapas" id="etapas" role="group" aria-label="Etapas"></div><div class="corpo" id="corpo"></div><p class="erro aviso" role="alert" id="m-erro" hidden></p><div class="passa" id="passa"></div></div>
+  </div>
+</section>
+
+<section class="rosa" id="rosa">
+  <div>
+    <h2>Rosa dos Ventos: uma caixa que conta a história da sua empresa</h2>
+    <p>Para sócios, diretoria e clientes estratégicos. A curadoria parte da fundação, dos valores e da cidade de vocês, e cada caixa é criada para uma empresa só.</p>
+    <ul>
+      <li>Conversa de 30 a 40 minutos para ouvir a história</li>
+      <li>Quatro peças: café da Chapada Diamantina, par de xícaras com filete dourado, peso de papel em madeira e livro com a história da empresa</li>
+      <li>Caixa rígida com catavento dourado na tampa e a carta por cima de tudo</li>
+      <li>Protótipo físico aprovado por você antes da produção</li>
+    </ul>
+    <p class="valor">A partir de <b>R$ 500</b> por caixa <small>(estimativa)</small></p>
+    <a class="bt inv" data-zap="Oi! Quero conversar sobre uma caixa Rosa dos Ventos para a minha empresa." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg><span>Marcar a conversa</span></a>
+  </div>
+  <figure><svg class="roda2" aria-hidden="true"><use href="#cv"/></svg><img src="img/rosa-dos-ventos.webp" alt="Caixa off-white aberta, azul-marinho por dentro, com catavento dourado na tampa, café Chapada Diamantina, duas xícaras com filete dourado, peso de papel em madeira e livro" width="1200" height="1525" loading="lazy"></figure>
+</section>
+
+<section class="faixao carta" id="carta">
+  <div>
+    <h2>A carta vai com o nome de quem recebe</h2>
+    <p>Preencha e veja como fica. O texto final é escrito com você, a partir do que a sua empresa acredita.</p>
+    <div class="campos">
+      <fieldset><legend>Motivo</legend><div class="chips" id="motivos"></div></fieldset>
+      <label for="c-nome">Quem recebe<input id="c-nome" maxlength="40" autocomplete="off" placeholder="Ex.: Marina"></label>
+      <label for="c-emp">Sua empresa<input id="c-emp" maxlength="60" autocomplete="organization" placeholder="Ex.: Clínica Aurora"></label>
+    </div>
+    <p class="dica">Quando você fechar o pedido, o motivo da carta vai junto. A lista de nomes você manda depois, pelo WhatsApp.</p>
+  </div>
+  <div class="mesa"><article class="papel" aria-label="Prévia da carta" aria-live="polite"><svg aria-hidden="true"><use href="#cv"/></svg><p id="p-nome"></p><div id="p-texto"></div><p id="p-emp"></p></article></div>
+</section>
+
+<section class="marca" aria-labelledby="t-marca">
+  <img src="img/detalhe.webp" alt="Garrafa térmica azul, copo térmico verde e caneca de bambu, cada um com um catavento pequeno gravado" width="1300" height="1196" loading="lazy">
+  <div>
+    <h2 id="t-marca">Logo pequeno sai mais de casa</h2>
+    <p>Ninguém usa na rua uma garrafa que parece outdoor. Você decide o lugar e o tamanho no montador, e a nossa sugestão é uma marca só, discreta.</p>
+    <dl><dt>Tamanho</dt><dd>pequeno, médio ou grande, em tudo</dd><dt>Caixa</dt><dd>na tampa: centro, canto ou rodapé</dd><dt>Garrafas</dt><dd>na horizontal ou na vertical</dd><dt>Caneca e copos</dt><dd>na frente</dd><dt>Bolsas, pastas e estojos</dt><dd>no centro ou no canto</dd><dt>Taças</dt><dd>sem logo: a empresa aparece na carta</dd></dl>
+    <a class="bt" href="#monte">Testar o meu logo</a>
+  </div>
+</section>
+
+<section class="faixao como" id="como">
+  <div class="cab"><h2>Do site ao WhatsApp em quatro voltas</h2></div>
+  <div class="voltas">
+    <svg id="roda3" viewBox="1558.5 856.5 250 250" aria-hidden="true">{{GROUPS}}</svg>
+    <ol id="passos">
+      <li><button type="button"><b>Escolha</b><span>Ponha no carrinho um kit pronto, um produto avulso ou o kit que você montou, e diga quantas pessoas vão receber.</span></button></li>
+      <li><button type="button"><b>Envie o carrinho</b><span>O site gera um código e abre o WhatsApp com a mensagem pronta e o link da fatura.</span></button></li>
+      <li><button type="button"><b>Aprove</b><span>A gente confirma valor, frete e prazo, e manda a arte do logo e da carta para você aprovar.</span></button></li>
+      <li><button type="button"><b>Pague e receba</b><span>O Pix chega na conversa com o valor certo. Depois é só entregar os presentes.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faixao duvidas" id="duvidas">
+  <h2>Dúvidas antes de pedir</h2>
+  <div>
+    <details open><summary>Qual é o pedido mínimo?</summary><p>10 unidades por presente.</p></details>
+    <details><summary>Quanto custa?</summary><p>O preço do produto avulso aparece por unidade, no Pix e no cartão em até 3x sem juros, já com a personalização. O carrinho faz a conta pela quantidade. O valor dos kits e o frete saem na conversa do WhatsApp. Você só paga depois de aprovar o orçamento.</p></details>
+    <details><summary>Dá para comprar só a garrafa ou só a mochila?</summary><p>Dá. Os produtos das categorias saem sozinhos, com o seu logo. Café, chá, vinho, espumante, taças, caneca e caderno só vão dentro de um kit.</p></details>
+    <details><summary>Posso trocar um item de um kit pronto?</summary><p>Pode. Abra o kit e toque em "Mudar este kit": ele vai inteiro para o montador, e você troca produto, cor, embalagem e logo. A marca do café, do vinho e do espumante dá para trocar no próprio cartão do kit.</p></details>
+    <details><summary>Quantos itens cabem na caixa?</summary><p>Depende do tamanho de cada um. O montador usa as medidas reais e mostra o espaço que sobra. Quando a caixa enche, ele avisa e oferece a maior.</p></details>
+    <details><summary>O que vai em caixa e o que vai em sacola?</summary><p>Bolsa, pasta e estojo grande vão em sacola, porque não cabem em caixa. A mochila e a bolsa de viagem são maiores que a sacola: vão sem embalagem, com a carta. A sacola é azul-marinho, com cataventos nas laterais. O resto você escolhe.</p></details>
+    <details><summary>Como é a caixa por dentro?</summary><p>O berço é uma folha de papel com o recorte de cada produto, oca por baixo e com uma estrutura de papel que sustenta. A carta vai solta, por cima de tudo: é a primeira coisa que a pessoa vê.</p></details>
+    <details><summary>O logo que eu testar no site fica com vocês?</summary><p>Não. A prévia acontece só no seu aparelho. Para a produção, você manda o arquivo pelo WhatsApp.</p></details>
+    <details><summary>Minha empresa não pode dar bebida alcoólica. E agora?</summary><p>Abra o kit Brinde e escolha o espumante sem álcool. No montador, café e chá também resolvem.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="roda4" aria-hidden="true"><use href="#cv"/></svg>
+  <p class="slogan">o que o vento traz</p>
+  <div class="pe">
+    <svg class="logo-pe" viewBox="205 812 1600 395" role="img" aria-label="Catavento para Empresas"><use href="#nome" x="205" y="812" width="1600" height="395"/><use href="#cv" x="1558.5" y="856.5" width="250" height="250"/></svg>
+    <nav aria-label="Rodapé"><a href="#presentes">Presentes</a><a href="#monte">Monte o seu kit</a><a href="#rosa">Rosa dos Ventos</a><a href="#duvidas">Dúvidas</a><a href="#equipe">Área da equipe</a></nav>
+    <a class="bt inv" data-zap="Oi! Vim pelo site da Catavento." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg><span>Falar no WhatsApp</span></a>
+  </div>
+  <p class="aviso-pe">As montagens são ilustrativas. Cores e disponibilidade são confirmadas no pedido.</p>
+</footer>
+<button class="flutua" id="flutua" type="button" hidden></button>
+</div>
+
+<div id="equipe-v" hidden></div>
+
+<dialog id="d-kit" aria-label="Detalhes do presente"></dialog>
+<dialog id="d-pedido" aria-label="Seu carrinho"></dialog>
+<script src="js/produtos.js"></script>
+<script src="js/precos.js"></script>
+<script src="js/bercos.js"></script>
+<script src="js/dentro.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/pedido.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/fatura.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
