@@ -288,7 +288,7 @@ let visivel = false; new IntersectionObserver(e => visivel = e[0].isIntersecting
 $("#v-abre").onclick = () => { if (foco !== null && etapa === 2) { foco = null; aberta = true; return refaz(); } aberta = !aberta; comCarta = aberta && cx(); sopra(6); vista(); };
 const opcoes = (nome, lista, val, k) => `<fieldset><legend>${nome}</legend><div class="chips">${lista.map((x, i) => x === null ? "" : `<button type="button" data-k="${k}" data-v="${i}" aria-pressed="${i === val}">${esc(x)}</button>`).join("")}</div></fieldset>`;
 const amostras = (nome, lista, val, k) => `<fieldset><legend>${nome}</legend><div class="amostras">${lista.map((x, i) => `<button type="button" data-k="${k}" data-v="${i}" aria-pressed="${i === val}"><i class="${x[1] ? "" : "nada"}" style="--h:${x[1] || "#fff"}"></i>${esc(x[0])}</button>`).join("")}</div></fieldset>`;
-const ABASP = [["termicas", "Garrafas e copos"], ["beber", "Café, vinho e chá"], ["mesa", "Caneca e caderno"], ["kits", "Estojos"], ["outros", "Bolsas e pastas"]];
+const ABASP = [["termicas", "Garrafas e copos"], ["beber", "Café, vinho e chá"], ["mesa", "Caneca e papelaria"], ["kits", "Estojos"], ["outros", "Bolsas e pastas"]];
 const doGrupo = g => g === "mesa" || g === "beber" ? EXTRAS.filter(p => p.grupo === g) : PRODUTOS.filter(p => p.papel && (g === "outros" ? !p.cat?.includes("termicas") && !p.cat?.includes("kits") || p.cat?.includes("pastas") : p.cat?.includes(g) && !p.cat?.includes("pastas")));
 /* Busca: aceita produto, uso, conteúdo, cor e marca. "garrafa azul" já traz a garrafa na cor azul. */
 let busca = "", ativo = 0;

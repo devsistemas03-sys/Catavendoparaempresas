@@ -38,5 +38,8 @@ const DENTRO = {
   "caneca-cortica": {"fotos": [[3, "Aberta"]]},
   "caneca-500": {"fotos": [[4, "Bocal aberto"], [5, "Tampa e interior em inox"]]},
   "caneca-bambu": {"fotos": [[3, "Aberta"], [2, "Tampa"]]},
-  "caderno": {"fotos": [[1, "Aberto, com linhas"]], "nota": "A imagem mostra um miolo pautado, como exemplo. O miolo do lote a gente confirma na conversa."}
+  "caderno": {"fotos": [[1, "Aberto, com linhas"]], "nota": "A imagem mostra um miolo pautado, como exemplo. O miolo do lote a gente confirma na conversa."},
+  "agenda": {"fotos": [[1, "Na mão, com o espaço do logo"]], "fatos": [["Ano", "2027"], ["Tamanho", "A5, 15,5 × 21,5 cm"], ["Encadernação", "espiral de arame branco"], ["Capa", "dura, em preto e bege"], ["Logo", "na parte bege, embaixo à direita"]]},
+  "bloco-liso": {"fotos": [[1, "Fechado e aberto"]], "fatos": [["Folhas", "80, lisas"], ["Tamanho", "10 × 16 cm"], ["Encadernação", "arame preto em cima"]], "nota": "As cores e as faixas da capa são um exemplo. A arte final a gente aprova com você."},
+  "bloco-rec": {"fotos": [[1, "Fechado e aberto"]], "fatos": [["Folhas", "80, recicladas"], ["Tamanho", "10 × 16 cm"], ["Capa", "kraft"], ["Encadernação", "arame preto em cima"]]}
 };

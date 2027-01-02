@@ -45,12 +45,18 @@ const PRECOS = {
   "tacas": null,
   "tacas-vinho": null,
   "infusor": null,
+  "agenda": 61.1   /* Agenda 2027 A5 */,
+  "bloco-liso": 19.6   /* Bloco A6, 80 folhas lisas */,
+  "bloco-rec": 23.4   /* Bloco A6, 80 folhas recicladas */,
   "caderno": null
 };
 const PRECOS_CARTAO = {
   "churrasco": 118.01,
   "vinho": 81.96,
   "vinho-2": 39.5,
+  "agenda": 65.38,
+  "bloco-liso": 20.98,
+  "bloco-rec": 25.04,
   "queijo": 106.48,
   "drink": 111.45,
   "executivo-garrafa": 141.88,

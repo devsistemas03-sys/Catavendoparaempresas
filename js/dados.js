@@ -15,7 +15,7 @@ const CATEGORIAS = [
   ["bolsas", "Bolsas & Mochilas"],
   ["termicas", "Canecas, copos e garrafas térmicas"],
   ["pastas", "Pasta para Notebook"],
-  ["acessorios", "Cadernos e acessórios"]
+  ["acessorios", "Agendas, blocos e acessórios"]
 ];
 
 const ALCOOL = "Bebida alcoólica: venda só para maiores de 18 anos. Beba com moderação.";
@@ -79,7 +79,7 @@ const VOLUME = { "mochila":[44,27.5,12], "bolsa-feltro":[28,37.5,8], "bolsa-viag
   "termica-juta":[34,34,6], "termica-modular":[29,26.5,14],
   "viagem":[29.3,31.8,10], "pasta-15":[29,40,5], "pasta-13":[23.3,32.5,2.7], "pasta-feltro":[37.5,39.5,7.5], "garrafa-xicaras":[25.5,16,7.2], "drink":[27.5,17.3,12.1], "executivo-garrafa":[31.6,29.8,8], "executivo-copo":[27.7,32,9] };
 /* Profundidade em cm do que não é redondo, para a conta da sacola */
-const FUNDO = { churrasco:6, "churrasco-madeira":3, "executivo-bambu":3, "executivo-caderneta":2.2, vinho:5, "vinho-2":2.9, queijo:3, necessaire:8, cafe:7, saches:7, tacas:11, "tacas-vinho":9, infusor:4, caderno:1.5 };
+const FUNDO = { churrasco:6, "churrasco-madeira":3, "executivo-bambu":3, "executivo-caderneta":2.2, vinho:5, "vinho-2":2.9, queijo:3, necessaire:8, cafe:7, saches:7, tacas:11, "tacas-vinho":9, infusor:4, caderno:1.5, agenda:2, "bloco-liso":1.2, "bloco-rec":1.2 };
 /* Formas de pagamento que o cliente escolhe. A que começa com "Cartão" usa o preço do cartão. */
 const PAGAMENTOS = ["Pix","Cartão em até 3x sem juros"];
 
