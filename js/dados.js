@@ -27,7 +27,7 @@ const KITS = [
   { id:"chegada", cod:"c", nome:"Chegada", fundo:"#e3d3bb", frase:"Café, copo e caderno para o primeiro dia.", uso:"Novos funcionários e novos clientes",
     base:"tampa", cor:"marinho", tam:2, itens:["cafe:especial","copo-280:verde","caderno"], troca:{ n:1, com:"caneca", nome:"Copo ou caneca?" } },
   { id:"boa-mesa", cod:"m", nome:"Boa Mesa", fundo:"#e6c9bb", frase:"Tábua, vinho e o saca-rolhas para abrir na hora.", uso:"Clientes, sócios e parceiros",
-    base:"tampa", cor:"vinho", tam:3, itens:["queijo","vinho-tinto:casillero","vinho-2"], nota:ALCOOL },
+    base:"sacola", tam:1, itens:["queijo","vinho-tinto:casillero","vinho-2"], nota:ALCOOL },
   { id:"jornada", cod:"j", nome:"Jornada", fundo:"#c3d1de", frase:"Mochila com o que levar no primeiro dia.", uso:"Onboarding e equipes que viajam",
     base:"livre", tam:2, itens:["mochila:azul:2","garrafa-bicolor:azul","caderno"] },
   { id:"pausa", cod:"p", nome:"Pausa", fundo:"#cfd8c4", frase:"Para lembrar a equipe de respirar.", uso:"Dia da Mulher e datas de cuidado com a equipe",
