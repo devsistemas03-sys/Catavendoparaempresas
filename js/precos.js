@@ -35,7 +35,7 @@ const PRECOS = {
   "pasta-15": 83.33   /* Pasta para Notebook 15" */,
   "pasta-13": 95.32   /* Pasta Executiva 13" */,
   "pasta-feltro": 63.71   /* Kit para Notebook em Feltro */,
-  "vinho-2": null,
+  "vinho-2": 36.92   /* Saca-rolhas e tampa de vinho */,
   "garrafa-caneca": null,
   "garrafa-bambu": null,
   "copo-200": null,
@@ -50,6 +50,7 @@ const PRECOS = {
 const PRECOS_CARTAO = {
   "churrasco": 118.01,
   "vinho": 81.96,
+  "vinho-2": 39.5,
   "queijo": 106.48,
   "drink": 111.45,
   "executivo-garrafa": 141.88,
