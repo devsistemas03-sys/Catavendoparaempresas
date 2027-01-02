@@ -131,17 +131,27 @@ function cenaLivre(c) {
   const H = L * AL, sob = Math.max(0, (H - Math.max(...ps.map(o => o.pe + o.h))) / 2);
   return `<div class="cena-c sacola livre">${ps.sort((p, q) => q.pe - p.pe).map(o => `<i class="som" style="left:${pct(o.cx / L)};top:${pct((H - sob - o.pe) / H)};width:${pct(o.w * .92 / L)}"></i>` + peca(o.x, o.w / L, o.r, o.cx / L, (H - sob - o.pe - o.h / 2) / L)).join("")}</div>`;
 }
+/* Sacola no fundo e os itens em fila na frente. Testa a ordem dos itens e a posição da sacola até o logo dela ficar livre. G = lado da foto da sacola em cm. */
+function cenaFrente(c, G) {
+  const xs = [...c.itens, { id:"carta", cor:0, logo:0 }].map(x => { const [h, r] = fotoMed(prod(x.id), x.cor); return { x, r, h, w:h * r }; }).sort((a, b) => b.h - a.h), n = xs.length;
+  const vao = n > 4 ? .6 : 1.2, tot = xs.reduce((a, o) => a + o.w, 0) + vao * (n - 1), ordens = [];
+  const todas = (f, r) => r.length ? r.forEach((o, i) => todas([...f, o], r.filter((_, j) => j !== i))) : ordens.push(f);
+  if (n < 6) todas([], xs); else { const f = []; xs.forEach((o, i) => i % 2 ? f.splice(f.length - (i >> 1), 0, o) : f.splice(i >> 1, 0, o)); ordens.push(f, [...f].reverse()); }
+  let m = null; const pe0 = o => o.x.id === "carta" ? 1.2 : 2.4;
+  ordens.forEach(f => {
+    let x = -tot / 2, centro = 0; const ps = f.map(o => { const cx = x + o.w / 2; x += o.w + vao; centro += o.h * (1 - 2 * Math.abs(cx) / tot); return { ...o, cx, pe:pe0(o) }; });
+    for (let d = -12; d <= 12; d += 2) {
+      const alto = Math.max(0, ...ps.filter(o => o.cx + o.w / 2 > d - G * .205 && o.cx - o.w / 2 < d + G * .105).map(o => o.h + o.pe)), pe = Math.max(5, alto + 1 - G * .28), nota = (pe - 5) * 2 + Math.abs(d) * .5 + centro * .06;
+      if (!m || nota < m.nota - 1e-6) m = { nota, ps, d, pe:Math.min(pe, 13) };
+    }
+  });
+  const e = Math.min(-tot / 2, m.d - G * .268), b = Math.max(tot / 2, m.d + G * .269), topo = Math.max(m.pe + G * .84, ...m.ps.map(o => o.pe + o.h)), L = Math.max(b - e + 5, (topo + 3) / AL), H = L * AL, x0 = (L - e - b) / 2, sob = (H - topo - 1) / 2;
+  return `<div class="cena-c sacola">${fotoSac("sacola", (x0 + m.d - G * .485) / L, (H - sob - m.pe - G * .925) / L, G / L)}` + m.ps.map(o => `<i class="som" style="left:${pct((x0 + o.cx) / L)};top:${pct((H - sob - o.pe) / H)};width:${pct(o.w * .92 / L)}"></i>` + peca(o.x, o.w / L, o.r, (x0 + o.cx) / L, (H - sob - o.pe - o.h / 2) / L)).join("") + `</div>`;
+}
 /* fora = itens na frente da sacola. Senão, eles aparecem saindo da boca. caem = ids que entram caindo. */
 function cenaSacola(c, fora, caem = []) {
   const H = SACOLAS[c.tam][3];
-  if (fora) {
-    const med = x => { const [h, r] = fotoMed(prod(x.id), x.cor); return { x, r, h, w:h * r }; }, ct = med({ id:"carta", cor:0, logo:0 }), xs = (c.itens.length ? c.itens : [ct.x]).map(med).sort((a, b) => b.h - a.h);
-    const lado = H / SAC.alt, bw = lado * .54, passo = xs.length < 4 ? 1.03 : .88, soma = xs.reduce((a, o) => a + o.w * passo, 0) + xs.at(-1).w * (1 - passo), entra = Math.min(bw * .24, soma * .5), tot = bw + soma - entra;
-    const s = Math.min(.95 / tot, .78 / (lado * .84)), chao = .815; let px = (1 - tot * s) / 2;
-    let h = fotoSac("sacola", px - lado * .215 * s, chao - .03 - lado * .9 * s, lado * s); const cartaF = c.itens.length ? peca(ct.x, ct.w * s, ct.r, px + bw * .36 * s, chao + .02 - ct.h * s / 2) : ""; px += (bw - entra) * s;
-    xs.forEach((o, i) => { h += peca(o.x, o.w * s, o.r, px + o.w * s / 2, chao + i * .008 - o.h * s / 2); px += o.w * passo * s; });
-    return `<div class="cena-c sacola">${h}${cartaF}</div>`;
-  }
+  if (fora) return cenaFrente(c, H / SAC.alt);
   const S = .94, X = (1 - S) / 2 + .012, Y = -.035, e = S * SAC.alt / H, mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
   const xs = c.itens.map(x => { const [h, r] = fotoMed(prod(x.id), x.cor); return { x, r, h, w:h * r }; }).sort((a, b) => b.h - a.h), n = xs.length;
   const filas = n < 3 ? [xs] : [xs.slice(0, Math.ceil(n / 2)), xs.slice(Math.ceil(n / 2))]; let h = "", ordem = 0;
